@@ -109,7 +109,22 @@ public:
 		Transport::Print();
 		cout << "Wings: " << wings << "\nEngine power: " << engine_power << "W" << endl;
 	}
-
+	void SetWings(double n)
+	{
+		wings = n;
+	}
+	double GetWings()
+	{
+		return wings;
+	}
+	void SetPower(long n)
+	{
+		engine_power = n;
+	}
+	long GetPower()
+	{
+		return engine_power;
+	}
 };
 
 class Ship : public Transport
@@ -141,6 +156,30 @@ public:
 		Transport::Print();
 		cout << "Long: " << long_ << "\nWaterline: " << waterline << "\nVints count: " << vints_count << endl;
 	}
+	void SetLong(double n)
+	{
+		long_ = n;
+	}
+	double GetLong()
+	{
+		return long_;
+	}
+	void SetWaterline(double n)
+	{
+		waterline = n;
+	}
+	double GetWaterline()
+	{
+		return waterline;
+	}
+	void SetVint(int n)
+	{
+		vints_count = n;
+	}
+	int GetVint()
+	{
+		return vints_count;
+	}
 };
 
 class Truck : public Transport
@@ -169,6 +208,176 @@ public:
 		Transport::Print();
 		cout << "Wheel's diameter: " << diameter << "\nMax weigth: " << weigth << endl;
 	}
+	void SetDiameter(double n)
+	{
+		diameter = n;
+	}
+	double GetDiameter()
+	{
+		return diameter;
+	}
+	void SetWeigth(double n)
+	{
+		weigth = n;
+	}
+	double GetWeigth()
+	{
+		return weigth;
+	}
+};
+
+class Car : public Transport
+{
+	int power;
+	string engine_type;
+	string paliv_type;
+public:
+	Car()
+	{
+		power = 0;
+		engine_type = "none";
+		paliv_type = "none";
+	}
+	Car(string c, string n, int a, int ms, double m, int pC, int w, string ep, string pt)
+	{
+		power = w;
+		engine_type = ep;
+		paliv_type = pt;
+		class_ = c;
+		name = n;
+		age = a;
+		max_speed = ms;
+		mass = m;
+		passengers_count = pC;
+	}
+	void Print()
+	{
+		Transport::Print();
+		cout << "Engine power: " << power << "\nEngine type: " << engine_type << "\nPaliv type: " << paliv_type << endl;
+	}
+	void SetPower(int n)
+	{
+		power = n;
+	}
+	int GetPower()
+	{
+		return power;
+	}
+	void SetEngine(string n)
+	{
+		engine_type = n;
+	}
+	string GetEngine()
+	{
+		return engine_type;
+	}
+	void SetPaliv(string n)
+	{
+		paliv_type = n;
+	}
+	string GetPaliv()
+	{
+		return paliv_type;
+	}
+};
+
+class Bicycle : public Transport
+{
+	double diameter;
+	string korpus_type;
+public:
+	Bicycle()
+	{
+		diameter = 0;
+		korpus_type = "none";
+	}
+	Bicycle(string c, string n, int a, int ms, double m, int pC, double w, string ep)
+	{
+		diameter = w;
+		korpus_type = ep;
+		class_ = c;
+		name = n;
+		age = a;
+		max_speed = ms;
+		mass = m;
+		passengers_count = pC;
+	}
+	void Print()
+	{
+		Transport::Print();
+		cout << "Ram type: " << korpus_type << "\nWheel's diameter: " << diameter << endl;
+	}
+	void SetDiameter(double n)
+	{
+		diameter = n;
+	}
+	double GetDiameter()
+	{
+		return diameter;
+	}
+	void SetKorpus(string n)
+	{
+		korpus_type = n;
+	}
+	string GetKorpus()
+	{
+		return korpus_type;
+	}
+};
+
+class Tank : public Transport
+{
+	string country;
+	double track_length;
+	string shoot;
+public:
+	Tank()
+	{
+		country = "none";
+		track_length = 0;
+		shoot = "none";
+	}
+	Tank(string c, string n, int a, int ms, double m, int pC, double w, string ep, string pt)
+	{
+		track_length = w;
+		shoot = ep;
+		country = pt;
+		class_ = c;
+		name = n;
+		age = a;
+		max_speed = ms;
+		mass = m;
+		passengers_count = pC;
+	}
+	void Print()
+	{
+		Transport::Print();
+		cout << "Shoot power: " << shoot << "\nWheel's diameter: " << track_length << "\nCountry: " << country << endl;
+	}
+	void SetCountry(string n)
+	{
+		country = n;
+	}
+	string GetCountry()
+	{
+		return country;
+	}
+	void SetTrackLength(double n)
+	{
+		track_length = n;
+	}
+	double GetTrackLength()
+	{
+		return track_length;
+	}
+	void SetShoot(string n)
+	{
+		shoot = n;
+	}
+	string GetShoot()
+	{
+		return shoot;
+	}
 };
 
 int main()
@@ -176,7 +385,13 @@ int main()
 	Plane obj1("Plane", "Fast", 1976, 370, 3.3, 2, 15.5, 3500);
 	Ship obj2("Ship", "Deep", 1860, 15.6, 10.4, 2, 120.0, 4.5, 4);
 	Truck obj3("Truck", "Strong", 1976, 370, 3.3, 2, 15.5, 3.6);
+	Car obj4("Car", "Light", 1850, 200, 2, 6, 120.0, "V5", "Disel");
+	Bicycle obj5("Bicycle", "Easy", 2025, 150, 0.01, 1, 24.4, "Ram Unicorn");
+	Tank obj6("Tank", "Hard", 1997, 135, 3, 7, 5.5, "Hard", "Ukraine");
 	obj1.Print();
 	obj2.Print();
 	obj3.Print();
+	obj4.Print();
+	obj5.Print();
+	obj6.Print();
 }
